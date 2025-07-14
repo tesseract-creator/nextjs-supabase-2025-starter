@@ -54,20 +54,18 @@ export function GitHubButton() {
       initial={{ opacity: 0, x: -20 }}
       animate={{ opacity: 1, x: 0 }}
       className={cn(
-        "inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200",
-        "bg-gray-900 hover:bg-gray-800 text-white",
-        "dark:bg-gray-100 dark:hover:bg-gray-200 dark:text-gray-900",
-        "border border-gray-700 dark:border-gray-300",
-        "shadow-md hover:shadow-lg hover:scale-105"
+        "inline-flex items-center gap-2 px-3 py-2 rounded-md text-sm font-medium transition-all duration-300",
+        "bg-gray-100 text-gray-700 hover:bg-brand-primary hover:text-white hover:shadow-md",
+        "dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-brand-primary dark:hover:text-white"
       )}
       aria-label="Star on GitHub"
     >
       <Star className="h-4 w-4" />
       <span className="hidden sm:inline">Fork This Repository</span>
       <span className={cn(
-        "px-2 py-0.5 rounded-full text-xs font-semibold min-w-[2rem] text-center",
-        "bg-gray-700 text-gray-100",
-        "dark:bg-gray-200 dark:text-gray-800"
+        "px-2 py-0.5 rounded-full text-xs font-semibold min-w-[1.5rem] text-center",
+        "bg-gray-200 text-gray-700",
+        "dark:bg-gray-700 dark:text-gray-300"
       )}>
         {isLoading ? '...' : stats.stars}
       </span>

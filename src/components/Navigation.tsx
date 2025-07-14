@@ -7,7 +7,6 @@ import { cn } from '@/lib/utils';
 import { useTheme } from './ThemeProvider';
 import { StarBorder } from './ui/star-border';
 import { GitHubButton } from './GitHubButton';
-import Image from 'next/image';
 import Link from 'next/link';
 
 export function Navigation() {
@@ -63,28 +62,14 @@ export function Navigation() {
                 className="flex items-center"
               >
                 <Link href="/" aria-label="Your Company homepage">
-                  {/* Desktop: Show full logo */}
-                  <div className="hidden xl:block">
-                    <Image
-                      src={theme === 'dark' ? '/assets/logos/logo-dark.svg' : '/assets/logos/logo-light.svg'}
-                      alt="Your Brand"
-                      width={180}
-                      height={45}
-                      priority
-                      className="h-10 w-auto"
-                    />
-                  </div>
-                  
-                  {/* Mobile & Tablet: Show icon only */}
-                  <div className="xl:hidden">
-                    <Image
-                      src={theme === 'dark' ? '/assets/logos/icon-dark.svg' : '/assets/logos/icon-light.svg'}
-                      alt="Your Brand"
-                      width={40}
-                      height={40}
-                      priority
-                      className="h-10 w-10"
-                    />
+                  {/* Logo Text */}
+                  <div className="flex items-center">
+                    <div className="h-10 w-10 rounded-lg bg-gradient-to-r from-brand-primary to-brand-accent flex items-center justify-center mr-3">
+                      <span className="text-white font-bold text-lg">T</span>
+                    </div>
+                    <span className="hidden sm:block text-xl font-bold text-gray-900 dark:text-gray-100">
+                      Your Brand
+                    </span>
                   </div>
                 </Link>
               </motion.div>
@@ -93,13 +78,13 @@ export function Navigation() {
               <button
                 type="button"
                 onClick={toggleTheme}
-                className="rounded-lg p-2.5 transition-colors hover:bg-gray-100 dark:hover:bg-gray-700"
+                className="inline-flex items-center justify-center rounded-md px-3 py-2 text-sm font-medium transition-all duration-300 bg-gray-100 text-gray-700 hover:bg-brand-primary hover:text-white hover:shadow-md dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-brand-primary dark:hover:text-white"
                 aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
               >
                 {theme === 'dark' ? (
-                  <Sun className="h-5 w-5 text-gray-900 dark:text-gray-100" aria-hidden="true" />
+                  <Sun className="h-4 w-4" aria-hidden="true" />
                 ) : (
-                  <Moon className="h-5 w-5 text-gray-900 dark:text-gray-100" aria-hidden="true" />
+                  <Moon className="h-4 w-4" aria-hidden="true" />
                 )}
               </button>
               
@@ -137,11 +122,9 @@ export function Navigation() {
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
                     className={cn(
-                      "px-4 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 w-24 text-center",
-                      "bg-gradient-to-r from-blue-500 to-purple-600 text-white",
-                      "hover:from-blue-600 hover:to-purple-700 hover:scale-105",
-                      "shadow-md hover:shadow-lg",
-                      "border border-blue-400/50"
+                      "inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-all duration-300 w-24",
+                      "bg-gray-100 text-gray-700 hover:bg-brand-primary hover:text-white hover:shadow-md",
+                      "dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-brand-primary dark:hover:text-white"
                     )}
                   >
                     {link.label}
@@ -153,11 +136,9 @@ export function Navigation() {
               <a
                 href="#pricing"
                 className={cn(
-                  "px-4 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200",
-                  "bg-gradient-to-r from-red-500 to-red-600 text-white",
-                  "hover:from-red-600 hover:to-red-700 hover:scale-105",
-                  "shadow-md hover:shadow-lg",
-                  "border border-red-400/50"
+                  "inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-all duration-300",
+                  "bg-gray-100 text-gray-700 hover:bg-brand-primary hover:text-white hover:shadow-md",
+                  "dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-brand-primary dark:hover:text-white"
                 )}
               >
                 Get Started
@@ -168,7 +149,7 @@ export function Navigation() {
             <button 
               type="button"
               onClick={() => setIsOpen(!isOpen)} 
-              className="p-2 md:hidden text-gray-900 dark:text-gray-100"
+              className="inline-flex items-center justify-center rounded-md p-2 md:hidden transition-all duration-300 bg-gray-100 text-gray-700 hover:bg-brand-primary hover:text-white dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-brand-primary dark:hover:text-white"
               aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={isOpen}
               aria-controls="mobile-menu"
