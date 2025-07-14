@@ -82,6 +82,21 @@ export async function POST(request: NextRequest) {
       }
     }
 
+    // Send admin notification to Vadim
+    if (process.env.RESEND_API_KEY) {
+      try {
+        await resend.emails.send({
+          from: 'notifications@your-domain.com',
+          to: 'vadim.vozmitsel@gmail.com',
+          subject: '🎯 New Email Subscriber',
+          html: generateAdminNotificationHTML(email, request),
+        });
+      } catch (adminEmailError) {
+        console.error('Admin notification error:', adminEmailError);
+        // Don't fail the request if admin email fails
+      }
+    }
+
     return NextResponse.json({
       success: true,
       message: 'Successfully subscribed! Check your email for confirmation and resources.',
@@ -95,6 +110,117 @@ export async function POST(request: NextRequest) {
       { status: 500 }
     );
   }
+}
+
+function generateAdminNotificationHTML(email: string, request: NextRequest): string {
+  const timestamp = new Date().toLocaleString('en-US', {
+    timeZone: 'America/New_York',
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit'
+  });
+
+  const userAgent = request.headers.get('user-agent') || 'Unknown';
+  const referer = request.headers.get('referer') || 'Direct';
+
+  return `
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>New Email Subscriber</title>
+      <style>
+        body {
+          font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+          line-height: 1.6;
+          color: #333;
+          max-width: 600px;
+          margin: 0 auto;
+          padding: 20px;
+          background-color: #f9fafb;
+        }
+        .container {
+          background: white;
+          border-radius: 12px;
+          padding: 30px;
+          box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+          text-align: center;
+          margin-bottom: 30px;
+          padding: 20px;
+          background: linear-gradient(135deg, #da3229 0%, #e0392f 100%);
+          border-radius: 8px;
+          color: white;
+        }
+        .email-highlight {
+          background: #f3f4f6;
+          padding: 15px;
+          border-radius: 8px;
+          margin: 20px 0;
+          border-left: 4px solid #e0392f;
+        }
+        .info-row {
+          margin: 10px 0;
+          padding: 10px;
+          background: #f9fafb;
+          border-radius: 6px;
+        }
+        .label {
+          font-weight: 600;
+          color: #374151;
+        }
+        .value {
+          color: #6b7280;
+          margin-left: 10px;
+        }
+      </style>
+    </head>
+    <body>
+      <div class="container">
+        <div class="header">
+          <h1>🎯 New Email Subscriber</h1>
+          <p>Someone just joined your mailing list!</p>
+        </div>
+
+        <div class="email-highlight">
+          <h2 style="margin: 0; color: #1f2937;">New Subscriber Email:</h2>
+          <p style="font-size: 18px; font-weight: 600; color: #e0392f; margin: 10px 0;">${email}</p>
+        </div>
+
+        <div class="info-row">
+          <span class="label">📅 Timestamp:</span>
+          <span class="value">${timestamp}</span>
+        </div>
+
+        <div class="info-row">
+          <span class="label">🌐 Source:</span>
+          <span class="value">Scroll Modal</span>
+        </div>
+
+        <div class="info-row">
+          <span class="label">🔗 Referrer:</span>
+          <span class="value">${referer}</span>
+        </div>
+
+        <div class="info-row">
+          <span class="label">💻 User Agent:</span>
+          <span class="value">${userAgent}</span>
+        </div>
+
+        <hr style="margin: 30px 0; border: none; border-top: 1px solid #e5e7eb;">
+        
+        <p style="text-align: center; color: #6b7280; font-size: 14px;">
+          This notification was automatically generated from your Next.js application.
+        </p>
+      </div>
+    </body>
+    </html>
+  `;
 }
 
 function generateWelcomeEmailHTML(): string {

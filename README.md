@@ -21,14 +21,17 @@
 <div align="center">
 
 ### 🏠 Landing Page
+
 ![Landing Page](docs/images/landing-page.png)
 *Beautiful, responsive landing page with dark/light mode support*
 
 ### 📱 Mobile Experience  
+
 ![Mobile View](docs/images/mobile-view.png)
 *Fully responsive design optimized for all devices*
 
 ### 🎨 Component Showcase
+
 ![Components](docs/images/components-showcase.png)
 *Rich component library with smooth animations*
 
@@ -43,6 +46,7 @@
 <td width="50%">
 
 ### 🎨 **Design & UI**
+
 - ✅ Beautiful, modern design system
 - ✅ Dark/light mode with system preference
 - ✅ Fully responsive (mobile-first)
@@ -54,6 +58,7 @@
 <td width="50%">
 
 ### ⚡ **Technical Stack**
+
 - ✅ **Next.js 15.3.3** with App Router
 - ✅ **TypeScript** with strict mode
 - ✅ **Tailwind CSS** utility-first styling
@@ -159,6 +164,7 @@ NODE_ENV=production
 <summary><b>🎨 Brand Customization</b></summary>
 
 ### Colors
+
 Update your brand colors in `src/app/globals.css`:
 
 ```css
@@ -170,14 +176,18 @@ Update your brand colors in `src/app/globals.css`:
 ```
 
 ### Logos
+
 Replace these files in `/public/assets/logos/`:
+
 - `logo-light.svg` - Full logo for light theme
 - `logo-dark.svg` - Full logo for dark theme  
 - `icon-light.svg` - Icon for mobile (light)
 - `icon-dark.svg` - Icon for mobile (dark)
 
 ### Content
+
 Key files to customize:
+
 - `src/components/HeroOptimized.tsx` - Hero section
 - `src/components/Features.tsx` - Product features
 - `src/components/Pricing.tsx` - Pricing plans
@@ -206,7 +216,7 @@ Key files to customize:
 
 <div align="center">
 
-### Deploy with one click to your favorite platform:
+### Deploy with one click to your favorite platform
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/tesseract-creator/nextjs-supabase-2025-starter)
 [![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/tesseract-creator/nextjs-supabase-2025-starter)
@@ -217,13 +227,16 @@ Key files to customize:
 <summary><b>🔧 Manual Deployment Instructions</b></summary>
 
 ### Vercel (Recommended)
+
 1. Push your code to GitHub
 2. Connect your repository to [Vercel](https://vercel.com)
 3. Add your environment variables in Vercel dashboard
 4. Deploy!
 
 ### Other Platforms
+
 This template works with:
+
 - **Netlify** - Static site hosting
 - **AWS Amplify** - Full-stack deployment
 - **Railway** - Container deployment
@@ -231,6 +244,7 @@ This template works with:
 - **Heroku** - Container deployment
 
 **Build Settings:**
+
 - Build command: `npm run build`
 - Start command: `npm start`
 - Node version: `18.x` or `20.x`
@@ -282,6 +296,7 @@ This template works with:
 <td width="50%">
 
 ### ✅ **Included Out of the Box**
+
 - Complete UI component library
 - Responsive design system
 - Dark/light mode toggle
@@ -298,6 +313,7 @@ This template works with:
 <td width="50%">
 
 ### 📝 **You Need to Add**
+
 - Your actual content & copy
 - Real logos & branding assets
 - Supabase database schema
@@ -377,7 +393,7 @@ Made possible by these amazing technologies:
 [![Framer Motion](https://img.shields.io/badge/-Framer%20Motion-0055FF?style=flat&logo=framer)](https://framer.com/motion)
 [![Supabase](https://img.shields.io/badge/-Supabase-3ECF8E?style=flat&logo=supabase&logoColor=white)](https://supabase.com/)
 
-### ⭐ If this project helped you, please give it a star!
+### ⭐ If this project helped you, please give it a star
 
 [![GitHub Stars](https://img.shields.io/github/stars/tesseract-creator/nextjs-supabase-2025-starter?style=social)](https://github.com/tesseract-creator/nextjs-supabase-2025-starter/stargazers)
 

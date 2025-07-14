@@ -91,13 +91,17 @@ export function BuiltByTesseract() {
 
       {/* Floating particles */}
       <div className="absolute inset-0 pointer-events-none">
-        {[...Array(3)].map((_, i) => (
+        {[
+          { left: '25%', top: '15%' },
+          { left: '70%', top: '80%' },
+          { left: '45%', top: '50%' }
+        ].map((position, i) => (
           <motion.div
             key={i}
             className="absolute h-1 w-1 bg-gradient-to-r from-purple-400 to-pink-400 rounded-full"
             style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
+              left: position.left,
+              top: position.top,
             }}
             animate={{
               y: [-20, -40, -20],

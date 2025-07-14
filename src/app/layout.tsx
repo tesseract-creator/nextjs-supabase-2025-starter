@@ -7,6 +7,7 @@ import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { SubtleNodeBackground } from '@/components/SubtleNodeBackground';
 import { EmailSubmissionProvider } from '@/contexts/EmailSubmissionContext';
+import { ToastProvider } from '@/contexts/ToastContext';
 import { ClarityProvider } from '@/components/ClarityProvider';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import { ThemeScript } from '@/components/ThemeScript';
@@ -78,12 +79,14 @@ export default function RootLayout({
         )}
       >
         <ThemeProvider defaultTheme="system" storageKey="theme">
-          <EmailSubmissionProvider>
-            <ClarityProvider />
-            <SubtleNodeBackground />
-            {/* <PageLoader /> */}
-            {children}
-          </EmailSubmissionProvider>
+          <ToastProvider>
+            <EmailSubmissionProvider>
+              <ClarityProvider />
+              <SubtleNodeBackground />
+              {/* <PageLoader /> */}
+              {children}
+            </EmailSubmissionProvider>
+          </ToastProvider>
         </ThemeProvider>
         <Analytics />
         <SpeedInsights />

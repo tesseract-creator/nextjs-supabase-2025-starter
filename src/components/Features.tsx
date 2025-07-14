@@ -48,6 +48,19 @@ const features = [
     description: 'Full TypeScript support with ESLint, Prettier, and testing setup',
     icon: 'schema',
     highlights: ['Code quality', 'Testing framework', 'Development tools']
+  },
+  {
+    id: 7,
+    title: 'Bubble APEX Interactive Landing Page',
+    description: '🔥 80% OFF with code VAULT11 - Premium interactive landing page template',
+    icon: 'workflow',
+    highlights: ['Interactive animations', 'Modern design system', 'Conversion optimized'],
+    promotion: {
+      discount: '80% OFF',
+      code: 'VAULT11',
+      originalPrice: '$299',
+      salePrice: '$59'
+    }
   }
 ];
 
@@ -103,17 +116,42 @@ export function Features() {
                     onClick={() => toggleExpanded(feature.id)}
                     className="w-full p-6 text-left flex items-center justify-between hover:bg-gray-50/50 dark:hover:bg-gray-800/50 transition-colors"
                   >
-                    <div className="flex items-center gap-4">
+                    <div className="flex items-center gap-4 flex-1">
                       <div className="h-12 w-12 rounded-lg bg-brand-primary/10 flex items-center justify-center">
                         <IconComponent className="h-6 w-6 text-brand-primary" />
                       </div>
-                      <div>
-                        <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
-                          {feature.title}
-                        </h3>
+                      <div className="flex-1">
+                        <div className="flex items-center gap-3 mb-1">
+                          <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+                            {feature.title}
+                          </h3>
+                          {feature.promotion && (
+                            <div className="flex items-center gap-2">
+                              <span className="bg-gradient-to-r from-red-500 to-red-600 text-white text-xs px-3 py-1 rounded-full font-bold shadow-md animate-pulse">
+                                🔥 {feature.promotion.discount}
+                              </span>
+                              <span className="bg-gradient-to-r from-green-500 to-emerald-600 text-white text-xs px-3 py-1 rounded-full font-bold shadow-md border border-green-400/50">
+                                💎 {feature.promotion.code}
+                              </span>
+                            </div>
+                          )}
+                        </div>
                         <p className="text-gray-600 dark:text-gray-400">
                           {feature.description}
                         </p>
+                        {feature.promotion && (
+                          <div className="flex items-center gap-3 mt-2">
+                            <span className="text-sm line-through text-gray-400 bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded">
+                              {feature.promotion.originalPrice}
+                            </span>
+                            <span className="text-xl font-bold bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent">
+                              {feature.promotion.salePrice}
+                            </span>
+                            <span className="text-xs text-gray-500 bg-yellow-100 dark:bg-yellow-900/30 px-2 py-1 rounded-full">
+                              Limited Time
+                            </span>
+                          </div>
+                        )}
                       </div>
                     </div>
                     <ChevronDown 

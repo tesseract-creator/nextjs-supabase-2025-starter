@@ -78,18 +78,19 @@ export function ScrollEmailModal({ onEmailSubmit }: ScrollEmailModalProps) {
           />
 
           {/* Modal */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.9, y: 20 }}
-            className="fixed left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 z-50"
-          >
-            <div className={cn(
-              "relative w-full max-w-md mx-4 p-6 rounded-2xl",
-              "bg-white dark:bg-gray-900",
-              "border border-gray-200 dark:border-gray-700",
-              "shadow-2xl"
-            )}>
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.9, y: 20 }}
+              className="relative w-full max-w-md"
+            >
+              <div className={cn(
+                "relative w-full p-6 rounded-2xl",
+                "bg-white dark:bg-gray-900",
+                "border border-gray-200 dark:border-gray-700",
+                "shadow-2xl"
+              )}>
               {/* Close Button */}
               <button
                 onClick={handleClose}
@@ -184,8 +185,9 @@ export function ScrollEmailModal({ onEmailSubmit }: ScrollEmailModalProps) {
                   </p>
                 </div>
               )}
-            </div>
-          </motion.div>
+              </div>
+            </motion.div>
+          </div>
         </>
       )}
     </AnimatePresence>

@@ -49,7 +49,7 @@ export function HeroOptimized() {
   }, [titleNumber, rotatingTexts]);
 
   const titleComponent = (
-    <div className="pt-16 sm:pt-20"> {/* Restored original spacing */}
+    <div className="pt-8 sm:pt-12"> {/* Reduced from pt-16 sm:pt-20 */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -58,7 +58,7 @@ export function HeroOptimized() {
         <TesseractLiquidGlassOptimized
           variant="interactive"
           enableShimmer={true}
-          className="mb-8 inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium"
+          className="mb-4 inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium"
         >
           <Sparkles className="h-4 w-4 text-brand-accent" />
           <span className="text-gray-900 dark:text-gray-100">Tesseract Creator Template</span>
@@ -69,7 +69,7 @@ export function HeroOptimized() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.1 }}
-        className="mb-6 text-4xl font-black text-gray-900 dark:text-white sm:text-5xl lg:text-6xl text-center tracking-tight"
+        className="mb-4 text-4xl font-black text-gray-900 dark:text-white sm:text-5xl lg:text-6xl text-center tracking-tight"
       >
         <div className="mb-2">Build</div>
         <div className="relative flex justify-center overflow-hidden py-2" style={{ height: '5rem' }}>
@@ -104,7 +104,7 @@ export function HeroOptimized() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.2 }}
-        className="mx-auto mb-8 max-w-3xl text-xl text-gray-600 dark:text-gray-400 sm:text-2xl"
+        className="mx-auto mb-4 max-w-3xl text-lg text-gray-600 dark:text-gray-400 sm:text-xl"
       >
 The ultimate Next.js 15 starter template with TypeScript, Tailwind CSS, and Supabase integration. Build modern SaaS applications, landing pages, and digital products with our comprehensive development framework.
       </motion.p>
@@ -113,7 +113,7 @@ The ultimate Next.js 15 starter template with TypeScript, Tailwind CSS, and Supa
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.3 }}
-        className="mb-12 flex justify-center"
+        className="mb-6 flex justify-center"
       >
         <TesseractLiquidGlassOptimized variant="interactive" enableShimmer={true}>
           <button 
@@ -132,7 +132,7 @@ Get Started Now
   );
 
   return (
-    <section className="relative overflow-hidden pb-20">
+    <section className="relative overflow-hidden pb-8">
       <NodeNetworkBackground />
 
       <ContainerScroll titleComponent={titleComponent}>
