@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Star, GitFork } from 'lucide-react';
+import { Star } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 
@@ -30,8 +30,7 @@ export function GitHubButton() {
           stars: data.stargazers_count ?? 0,
           forks: data.forks_count ?? 0,
         });
-      } catch (error) {
-        console.log('GitHub API fetch failed, using fallback values:', error);
+      } catch {
         // Use realistic fallback values that won't be confused with real data
         setStats({ stars: 1, forks: 0 });
       } finally {

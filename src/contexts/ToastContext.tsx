@@ -22,6 +22,10 @@ export function useToast() {
 export function ToastProvider({ children }: { children: React.ReactNode }) {
   const [toasts, setToasts] = useState<ToastProps[]>([]);
 
+  const removeToast = useCallback((id: string) => {
+    setToasts(prev => prev.filter(toast => toast.id !== id));
+  }, []);
+
   const showToast = useCallback((toast: Omit<ToastProps, 'id' | 'onRemove'>) => {
     const id = Math.random().toString(36).substring(2, 9);
     const newToast: ToastProps = {
@@ -30,11 +34,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
       onRemove: removeToast,
     };
     setToasts(prev => [...prev, newToast]);
-  }, []);
-
-  const removeToast = useCallback((id: string) => {
-    setToasts(prev => prev.filter(toast => toast.id !== id));
-  }, []);
+  }, [removeToast]);
 
   return (
     <ToastContext.Provider value={{ showToast, removeToast }}>
