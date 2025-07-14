@@ -49,7 +49,7 @@ export function HeroOptimized() {
   }, [titleNumber, rotatingTexts]);
 
   const titleComponent = (
-    <div className="pt-8 sm:pt-12"> {/* Reduced from pt-16 sm:pt-20 */}
+    <div className="pt-2 sm:pt-4"> {/* Much smaller top padding */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -58,9 +58,9 @@ export function HeroOptimized() {
         <TesseractLiquidGlassOptimized
           variant="interactive"
           enableShimmer={true}
-          className="mb-4 inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium"
+          className="mb-3 inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-medium"
         >
-          <Sparkles className="h-4 w-4 text-brand-accent" />
+          <Sparkles className="h-3 w-3 text-brand-accent" />
           <span className="text-gray-900 dark:text-gray-100">Tesseract Creator Template</span>
         </TesseractLiquidGlassOptimized>
       </motion.div>
@@ -69,16 +69,16 @@ export function HeroOptimized() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.1 }}
-        className="mb-4 text-4xl font-black text-gray-900 dark:text-white sm:text-5xl lg:text-6xl text-center tracking-tight"
+        className="mb-2 text-3xl font-black text-gray-900 dark:text-white sm:text-4xl lg:text-5xl text-center tracking-tight"
       >
-        <div className="mb-2">Build</div>
-        <div className="relative flex justify-center overflow-hidden py-2" style={{ height: '5rem' }}>
+        <div className="mb-1">Build</div>
+        <div className="relative flex justify-center overflow-hidden py-1" style={{ height: '3.5rem' }}>
           &nbsp;
           {rotatingTexts.map((text, index) => (
             <motion.span
               key={index}
-              className="absolute font-black gradient-text text-3xl sm:text-4xl lg:text-5xl tracking-tight"
-              style={{ top: '0.8rem' }}
+              className="absolute font-black gradient-text text-2xl sm:text-3xl lg:text-4xl tracking-tight"
+              style={{ top: '0.4rem' }}
               initial={{ opacity: 0, y: "-100" }}
               transition={{ type: "spring", stiffness: 50 }}
               animate={
@@ -97,14 +97,14 @@ export function HeroOptimized() {
             </motion.span>
           ))}
         </div>
-        <div className="-mt-2">That Users Love</div>
+        <div className="-mt-1">That Users Love</div>
       </motion.h1>
 
       <motion.p
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.2 }}
-        className="mx-auto mb-4 max-w-3xl text-lg text-gray-600 dark:text-gray-400 sm:text-xl"
+        className="mx-auto mb-3 max-w-2xl text-base text-gray-600 dark:text-gray-400 sm:text-lg"
       >
 The ultimate Next.js 15 starter template with TypeScript, Tailwind CSS, and Supabase integration. Build modern SaaS applications, landing pages, and digital products with our comprehensive development framework.
       </motion.p>
@@ -113,7 +113,7 @@ The ultimate Next.js 15 starter template with TypeScript, Tailwind CSS, and Supa
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.3 }}
-        className="mb-6 flex justify-center"
+        className="mb-4 flex justify-center"
       >
         <TesseractLiquidGlassOptimized variant="interactive" enableShimmer={true}>
           <button 
@@ -132,7 +132,7 @@ Get Started Now
   );
 
   return (
-    <section className="relative overflow-hidden pb-8">
+    <section className="relative overflow-hidden pb-4">
       <NodeNetworkBackground />
 
       <ContainerScroll titleComponent={titleComponent}>
@@ -153,7 +153,7 @@ Get Started Now
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.5 }}
-        className="relative z-10 mt-4 flex justify-center px-4 pb-8"
+        className="relative z-10 mt-2 flex justify-center px-4 pb-4"
       >
         <HeroEmailCapture />
       </motion.div>

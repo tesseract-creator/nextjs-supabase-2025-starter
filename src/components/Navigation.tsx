@@ -92,9 +92,13 @@ export function Navigation() {
               <GitHubButton />
             </div>
 
-            {/* Center: Navigation Links */}
-            <nav className="hidden lg:flex items-center justify-center flex-1 mx-8" role="navigation">
-              <div className="flex items-center gap-10">
+            {/* Spacer */}
+            <div className="flex-1"></div>
+
+            {/* Right Side: Navigation Links and Actions */}
+            <div className="flex items-center gap-6">
+              {/* Navigation Links */}
+              <nav className="hidden lg:flex items-center gap-6" role="navigation">
                 {navItems.map((item) => (
                   <motion.a
                     key={item.label}
@@ -106,13 +110,10 @@ export function Navigation() {
                     {item.label}
                   </motion.a>
                 ))}
-              </div>
-            </nav>
+              </nav>
 
-            {/* Right Side: External Links and Actions */}
-            <div className="flex items-center gap-6">
               {/* External Link Buttons - hide on smaller screens */}
-              <div className="hidden xl:flex items-center gap-4">
+              <div className="hidden xl:flex items-center gap-3">
                 {externalLinks.map((link) => (
                   <motion.a
                     key={link.label}
