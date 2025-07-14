@@ -4,12 +4,12 @@ import { motion } from 'framer-motion';
 import { Code2, Cpu, Database, Cloud, Workflow, Sparkles } from 'lucide-react';
 
 const technologies = [
-  { icon: Code2, name: 'n8n', description: 'Visual workflow automation' },
-  { icon: Cpu, name: 'AI Models', description: 'GPT-4, Claude, Flux' },
-  { icon: Database, name: 'Databases', description: 'Supabase, PostgreSQL' },
-  { icon: Cloud, name: 'Cloud APIs', description: '1000+ integrations' },
-  { icon: Workflow, name: 'No-Code', description: 'Drag & drop builder' },
-  { icon: Sparkles, name: 'AI Agents', description: 'Autonomous workflows' },
+  { icon: Code2, name: 'Next.js 15', description: 'React framework for production' },
+  { icon: Cpu, name: 'TypeScript', description: 'Type-safe development' },
+  { icon: Database, name: 'Supabase', description: 'Database and authentication' },
+  { icon: Cloud, name: 'Vercel', description: 'Seamless deployment' },
+  { icon: Workflow, name: 'Tailwind CSS', description: 'Utility-first styling' },
+  { icon: Sparkles, name: 'Framer Motion', description: 'Beautiful animations' },
 ];
 
 export function TechStack() {
@@ -24,10 +24,10 @@ export function TechStack() {
         >
           <div className="max-w-4xl mx-auto">
             <h2 className="mb-4 text-4xl font-bold tracking-tight sm:text-5xl text-gray-900 dark:text-gray-100">
-              Master the <span className="gradient-text">Future Tech Stack</span>
+              Built with <span className="gradient-text">Modern Tech Stack</span>
             </h2>
             <p className="text-xl text-gray-600 dark:text-gray-400">
-              Learn the tools that companies desperately need
+              Production-ready technologies for scalable applications
             </p>
           </div>
         </motion.div>

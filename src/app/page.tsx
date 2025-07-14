@@ -13,6 +13,7 @@ import { EmailCapture } from '@/components/EmailCapture';
 import { FinalCTA } from '@/components/FinalCTA';
 import { Footer } from '@/components/Footer';
 import { ScrollEmailModal } from '@/components/ScrollEmailModal';
+import { BuiltByTesseract } from '@/components/BuiltByTesseract';
 
 export default function Home() {
   const handleEmailSubmit = async (email: string) => {
@@ -55,6 +56,7 @@ export default function Home() {
       </main>
       <Footer />
       <ScrollEmailModal onEmailSubmit={handleEmailSubmit} />
+      <BuiltByTesseract />
     </>
   );
 }

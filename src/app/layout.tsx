@@ -16,28 +16,28 @@ const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
-  title: 'Auto Agent Flow Academy - n8n AI Orchestration Masterclass',
+  title: 'Your Brand - Modern Web Application',
   description:
-    'Master AI automation with Auto Agent Flow Academy. Premier development agency & learning platform for AI developers. Build production-ready workflows with n8n, AI agents, and advanced orchestration systems.',
+    'Build amazing web applications with our comprehensive starter template. Featuring Next.js 15, TypeScript, Tailwind CSS, and modern development tools for creating production-ready applications.',
   keywords:
-    'auto agent flow, ai development agency, ai academy, n8n masterclass, automation, ai orchestration, workflow automation, no-code, low-code, ai agents, ai developers, tesseract nexus',
-  authors: [{ name: 'Auto Agent Flow' }],
+    'nextjs, react, typescript, tailwind css, web development, starter template, modern web app, full-stack, supabase, framer motion',
+  authors: [{ name: 'Your Company' }],
   icons: {
     icon: '/favicon.ico',
     shortcut: '/favicon.ico',
     apple: '/favicon.ico',
   },
   openGraph: {
-    title: 'Auto Agent Flow Academy - AI Development Agency & Learning Platform',
-    description: 'Leading development agency and academy for AI developers. Master n8n automation, AI orchestration, and build production-ready workflows that scale.',
-    url: 'https://tesseract-nexus.com',
-    siteName: 'Auto Agent Flow Academy',
+    title: 'Your Brand - Modern Web Application Starter',
+    description: 'Professional web application starter template with modern tools and best practices. Perfect for building your next project.',
+    url: 'https://your-domain.com',
+    siteName: 'Your Brand',
     images: [
       {
         url: '/assets/images/og-banner-1280-720.jpeg',
         width: 1280,
         height: 720,
-        alt: 'Auto Agent Flow Academy - AI Development Agency & Learning Platform',
+        alt: 'Your Brand - Modern Web Application Starter',
       },
     ],
     locale: 'en_US',
@@ -45,8 +45,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Auto Agent Flow Academy - AI Development & Learning Platform',
-    description: 'Leading development agency and academy for AI developers. Master AI automation and orchestration systems.',
+    title: 'Your Brand - Modern Web Application Starter',
+    description: 'Professional web application starter template with modern tools and best practices.',
     images: ['/assets/images/og-banner-1280-720.jpeg'],
   },
   robots: {

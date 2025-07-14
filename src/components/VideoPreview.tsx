@@ -29,10 +29,10 @@ export const VideoPreview = React.memo(function VideoPreview() {
   const titleComponent = (
     <div className="mx-auto max-w-4xl text-center">
       <h2 className="mb-4 text-4xl font-bold tracking-tight sm:text-5xl text-gray-900 dark:text-gray-100">
-        See the <span className="gradient-text">32-Node Automation</span> in Action
+        See Your <span className="gradient-text">Application</span> in Action
       </h2>
       <p className="text-xl text-gray-600 dark:text-gray-400">
-        Watch how we build a complete multi-agent workflow with visual models, Supabase, and publication-ready output
+        Experience the power of our modern web application template with real-world functionality and beautiful design
       </p>
     </div>
   );
@@ -99,7 +99,7 @@ export const VideoPreview = React.memo(function VideoPreview() {
           className="mt-12 px-4"
         >
           <h2 className="mb-12 text-center text-4xl font-bold tracking-tight sm:text-5xl text-gray-900 dark:text-gray-100">
-            See the <span className="gradient-text">Workflows in Action</span>
+            See the <span className="gradient-text">Features in Action</span>
           </h2>
           
           <div className="relative mx-auto max-w-4xl px-4 sm:px-8 lg:px-12 py-8">
@@ -107,29 +107,29 @@ export const VideoPreview = React.memo(function VideoPreview() {
               <div className="flex">
                 {[
                   { 
-                    image: '/assets/images/auto-agent-flow-site-image-main-n8n-workflow-beauty-image-1-prod.webp',
-                    title: 'Sequential Orchestration Method Overview',
-                    description: 'Complete workflow architecture with 32+ nodes'
+                    image: '/assets/images/feature-showcase-1.webp',
+                    title: 'Modern Dashboard Interface',
+                    description: 'Clean and intuitive user interface design'
                   },
                   { 
-                    image: '/assets/images/auto-agent-flow-site-image-main-n8n-wokflow-beauty-image-2-prod.webp',
-                    title: 'Multi-Agent Workflow Design',
-                    description: 'Advanced AI agent coordination patterns'
+                    image: '/assets/images/feature-showcase-2.webp',
+                    title: 'Responsive Mobile Design',
+                    description: 'Perfect mobile experience across all devices'
                   },
                   { 
-                    image: '/assets/images/auto-agent-flow-site-image-main-n8n-wokflow-beauty-image-3-prod.webp',
-                    title: 'Advanced Data Processing Pipeline',
-                    description: 'Complex data transformation workflows'
+                    image: '/assets/images/feature-showcase-3.webp',
+                    title: 'Advanced Data Management',
+                    description: 'Powerful data handling and visualization'
                   },
                   { 
-                    image: '/assets/images/auto-agent-flow-site-image-main-n8n-wokflow-beauty-image-4-prod.webp',
-                    title: 'AI Integration Patterns',
-                    description: 'Seamless AI model integration strategies'
+                    image: '/assets/images/feature-showcase-4.webp',
+                    title: 'Integration Capabilities',
+                    description: 'Seamless third-party service integration'
                   },
                   { 
-                    image: '/assets/images/auto-agent-flow-site-image-main-n8n-wokflow-beauty-image-5-prod.webp',
-                    title: 'Production-Ready Automation',
-                    description: 'Scalable enterprise workflow solutions'
+                    image: '/assets/images/feature-showcase-5.webp',
+                    title: 'Production-Ready Architecture',
+                    description: 'Scalable and maintainable code structure'
                   },
                 ].map((workflow, index) => (
                   <div key={index} className="flex-[0_0_100%] min-w-0 px-4 sm:px-6 lg:px-8 py-4">

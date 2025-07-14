@@ -35,8 +35,8 @@ function LogoSection() {
       {/* Desktop: Show full typeface logo */}
       <div className="hidden xl:block">
         <Image
-          src={isDark ? '/assets/logos/auto-agent-flow-logo-typeface-light.png' : '/assets/logos/auto-agent-flow-logo-typeface-dark.png'}
-          alt="Auto Agent Flow"
+          src={isDark ? '/assets/logos/logo-dark.svg' : '/assets/logos/logo-light.svg'}
+          alt="Your Brand"
           width={240}
           height={60}
           className="h-12 w-auto"
@@ -46,8 +46,8 @@ function LogoSection() {
       {/* Mobile & Tablet: Show icon only */}
       <div className="xl:hidden">
         <Image
-          src={isDark ? '/assets/logos/auto-agent-flow-icon-light.png' : '/assets/logos/auto-agent-flow-icon-dark.png'}
-          alt="Auto Agent Flow"
+          src={isDark ? '/assets/logos/icon-dark.svg' : '/assets/logos/icon-light.svg'}
+          alt="Your Brand"
           width={48}
           height={48}
           className="h-12 w-12"
@@ -58,37 +58,37 @@ function LogoSection() {
 }
 
 const footerLinks: Record<string, FooterLink[]> = {
-  course: [
-    { label: 'Course Outline', href: '#outline' },
+  product: [
+    { label: 'Features', href: '#features' },
     { label: 'Pricing', href: '#pricing' },
     { label: 'Testimonials', href: '#testimonials' },
     { label: 'FAQ', href: '#faq' },
   ],
   resources: [
-    { label: 'Courses', href: 'https://academy.tesseract.nexus/courses', external: true },
-    { label: 'Discord Community', href: 'https://discord.gg/mekhFT535C', external: true },
-    { label: 'Blog', href: 'https://academy.tesseract.nexus/blog', external: true },
-    { label: 'Help Center', href: 'https://tesseract.nexus/contact', external: true },
+    { label: 'Documentation', href: '/docs', external: true },
+    { label: 'Community', href: '/community', external: true },
+    { label: 'Blog', href: '/blog', external: true },
+    { label: 'Help Center', href: '/help', external: true },
   ],
   company: [
-    { label: 'About Us', href: 'https://academy.tesseract.nexus/about', external: true },
-    { label: 'Contact', href: 'https://tesseract.nexus/contact', external: true },
-    // { label: 'Careers', href: '#' }, // Commented out - not available
-    // { label: 'Enterprise', href: '#' }, // Commented out - not ready
+    { label: 'About Us', href: '/about', external: true },
+    { label: 'Contact', href: '/contact', external: true },
+    { label: 'Careers', href: '/careers' },
+    { label: 'Enterprise', href: '/enterprise' },
   ],
   legal: [
     { label: 'Privacy Policy', href: '/legal/privacy' },
     { label: 'Terms of Service', href: '/legal/tos' },
     { label: 'Cookie Policy', href: '/legal/cookies' },
-    // { label: 'Refund Policy', href: '#' }, // Commented out - not ready
+    { label: 'Refund Policy', href: '/legal/refund' },
   ],
 };
 
 const socialLinks = [
-  { icon: Youtube, href: 'https://www.youtube.com/@create-with-tesseract', label: 'YouTube' },
-  { icon: Twitter, href: 'https://x.com/tesseract_1111', label: 'Twitter' },
-  { icon: Linkedin, href: 'https://www.linkedin.com/company/tesseract-creator/', label: 'LinkedIn' },
-  { icon: MessageCircle, href: 'https://discord.gg/mekhFT535C', label: 'Discord' },
+  { icon: Youtube, href: 'https://youtube.com/@yourcompany', label: 'YouTube' },
+  { icon: Twitter, href: 'https://twitter.com/yourcompany', label: 'Twitter' },
+  { icon: Linkedin, href: 'https://linkedin.com/company/yourcompany', label: 'LinkedIn' },
+  { icon: MessageCircle, href: 'https://discord.gg/yourcompany', label: 'Discord' },
 ];
 
 export function Footer() {
@@ -100,8 +100,8 @@ export function Footer() {
           <div className="lg:col-span-2">
             <LogoSection />
             <p className="mb-6 text-gray-600 dark:text-gray-400">
-              Master AI automation and transform your career with the most comprehensive n8n course
-              available. Join thousands building the future.
+              Build amazing web applications with our modern starter template. Featuring the latest 
+              technologies and best practices for creating production-ready applications.
             </p>
             <div className="flex gap-4">
               {socialLinks.map((social) => (
@@ -123,9 +123,9 @@ export function Footer() {
 
           {/* Links Sections */}
           <div>
-            <h4 className="mb-4 font-semibold">Course</h4>
+            <h4 className="mb-4 font-semibold">Product</h4>
             <ul className="space-y-2">
-              {footerLinks.course.map((link) => (
+              {footerLinks.product.map((link) => (
                 <li key={link.label}>
                   <Link
                     href={link.href}
@@ -213,7 +213,7 @@ export function Footer() {
         <div className="border-t border-gray-200 pt-8 dark:border-gray-800">
           <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
             <p className="text-sm text-gray-600 dark:text-gray-400">
-              © {new Date().getFullYear()} Auto Agent Flow. All rights reserved.
+              © {new Date().getFullYear()} Your Company. All rights reserved.
             </p>
             <div className="flex items-center gap-6 text-sm">
               <Link

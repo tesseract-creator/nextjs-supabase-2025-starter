@@ -120,15 +120,15 @@ export function ScrollEmailModal({ onEmailSubmit }: ScrollEmailModalProps) {
                   <div className="text-left mb-6 space-y-2">
                     <div className="flex items-center gap-3">
                       <Sparkles className="h-4 w-4 text-brand-accent flex-shrink-0" />
-                      <span className="text-sm text-gray-700 dark:text-gray-300">Free automation templates</span>
+                      <span className="text-sm text-gray-700 dark:text-gray-300">Free starter templates</span>
                     </div>
                     <div className="flex items-center gap-3">
                       <Sparkles className="h-4 w-4 text-brand-accent flex-shrink-0" />
-                      <span className="text-sm text-gray-700 dark:text-gray-300">Exclusive discounts on courses</span>
+                      <span className="text-sm text-gray-700 dark:text-gray-300">Exclusive updates and features</span>
                     </div>
                     <div className="flex items-center gap-3">
                       <Sparkles className="h-4 w-4 text-brand-accent flex-shrink-0" />
-                      <span className="text-sm text-gray-700 dark:text-gray-300">Early access to new content</span>
+                      <span className="text-sm text-gray-700 dark:text-gray-300">Early access to new releases</span>
                     </div>
                   </div>
 

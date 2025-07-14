@@ -71,7 +71,7 @@ export async function POST(request: NextRequest) {
     if (process.env.RESEND_API_KEY) {
       try {
         await resend.emails.send({
-          from: 'welcome@tesseract.nexus',
+          from: 'welcome@your-domain.com',
           to: email,
           subject: '🎉 Welcome! Your Free Resources Are Here',
           html: generateWelcomeEmailHTML(),
@@ -217,38 +217,38 @@ function generateWelcomeEmailHTML(): string {
           <div class="benefit">
             <div class="benefit-icon">✨</div>
             <div>
-              <strong>Free Automation Templates</strong><br>
-              Ready-to-use n8n workflows for common business processes
+              <strong>Free Starter Resources</strong><br>
+              Ready-to-use templates and components for your projects
             </div>
           </div>
 
           <div class="benefit">
             <div class="benefit-icon">🎓</div>
             <div>
-              <strong>Exclusive Course Discounts</strong><br>
-              Get 20% off all our premium automation courses
+              <strong>Exclusive Updates</strong><br>
+              Get notified about new features and premium content
             </div>
           </div>
 
           <div class="benefit">
             <div class="benefit-icon">🚀</div>
             <div>
-              <strong>Early Access Content</strong><br>
-              Be the first to see new tutorials and advanced techniques
+              <strong>Early Access</strong><br>
+              Be the first to see new releases and advanced features
             </div>
           </div>
 
           <center>
-            <a href="https://autoagentflow.com/" class="cta-button">
-              Explore Auto Agent Flow →
+            <a href="https://your-website.com/" class="cta-button">
+              Visit Our Website →
             </a>
           </center>
 
-          <p>You'll also receive weekly tips, tutorials, and updates about the latest in automation and AI development.</p>
+          <p>You'll also receive updates about new features, best practices, and development tips.</p>
 
           <div class="links">
-            <a href="https://academy.tesseract.nexus/">AI Developer Academy</a> |
-            <a href="https://autoagentflow.com/">Auto Agent Flow</a>
+            <a href="https://your-website.com/docs">Documentation</a> |
+            <a href="https://your-website.com/blog">Blog</a>
           </div>
         </div>
 
