@@ -32,15 +32,28 @@ export function Navigation() {
     { label: 'FAQ', href: '#faq' },
   ];
 
+  const externalLinks = [
+    { 
+      label: 'Auto Agent Flow', 
+      href: 'https://autoagentflow.com/',
+      external: true
+    },
+    { 
+      label: 'AI Developer Academy', 
+      href: 'https://academy.tesseract.nexus/',
+      external: true
+    }
+  ];
+
   return (
-    <nav className="fixed left-0 right-0 top-3 z-50 px-4" role="navigation" aria-label="Main navigation">
+    <nav className="fixed left-0 right-0 top-0 z-50 px-0" role="navigation" aria-label="Main navigation">
       <TesseractLiquidGlass
         variant="nav"
         enableScrollEffects={true}
         className={cn(
-          'mx-auto max-w-7xl rounded-brand-lg transition-all duration-300',
+          'w-full rounded-none transition-all duration-300',
           'bg-white/85 dark:bg-gray-900/85 backdrop-blur-md',
-          'border border-gray-200/50 dark:border-gray-700/50',
+          'border-b border-gray-200/50 dark:border-gray-700/50',
           scrolled ? 'shadow-brand bg-white/90 dark:bg-gray-900/90' : ''
         )}
       >
@@ -80,7 +93,7 @@ export function Navigation() {
             </motion.div>
 
             {/* Desktop Nav */}
-            <div className="hidden items-center gap-8 md:flex">
+            <div className="hidden items-center gap-6 md:flex">
               {navItems.map((item) => (
                 <motion.a
                   key={item.label}
@@ -92,6 +105,27 @@ export function Navigation() {
                   {item.label}
                 </motion.a>
               ))}
+              
+              {/* External Link Buttons */}
+              {externalLinks.map((link) => (
+                <motion.a
+                  key={link.label}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className={cn(
+                    "px-4 py-2 rounded-lg text-sm font-medium transition-colors",
+                    "bg-gray-100 hover:bg-gray-200 text-gray-900",
+                    "dark:bg-gray-800 dark:hover:bg-gray-700 dark:text-gray-100",
+                    "border border-gray-200 dark:border-gray-700"
+                  )}
+                >
+                  {link.label}
+                </motion.a>
+              ))}
+              
               <button
                 type="button"
                 onClick={toggleTheme}
@@ -146,6 +180,26 @@ export function Navigation() {
                   {item.label}
                 </a>
               ))}
+              
+              {/* External Links in Mobile */}
+              {externalLinks.map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setIsOpen(false)}
+                  className={cn(
+                    "block px-4 py-2 rounded-lg text-lg font-medium transition-colors",
+                    "bg-gray-100 hover:bg-gray-200 text-gray-900",
+                    "dark:bg-gray-800 dark:hover:bg-gray-700 dark:text-gray-100",
+                    "border border-gray-200 dark:border-gray-700"
+                  )}
+                >
+                  {link.label}
+                </a>
+              ))}
+              
               <button
                 type="button"
                 onClick={toggleTheme}

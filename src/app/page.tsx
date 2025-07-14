@@ -1,3 +1,5 @@
+'use client';
+
 import { Navigation } from '@/components/Navigation';
 import { HeroOptimized as Hero } from '@/components/HeroOptimized';
 import { VideoPreview } from '@/components/VideoPreview';
@@ -10,12 +12,36 @@ import { FAQ } from '@/components/FAQ';
 import { EmailCapture } from '@/components/EmailCapture';
 import { FinalCTA } from '@/components/FinalCTA';
 import { Footer } from '@/components/Footer';
+import { ScrollEmailModal } from '@/components/ScrollEmailModal';
 
 export default function Home() {
+  const handleEmailSubmit = async (email: string) => {
+    try {
+      const response = await fetch('/api/subscribe', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ email }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || 'Failed to subscribe');
+      }
+
+      return data;
+    } catch (error) {
+      console.error('Email submission error:', error);
+      throw error;
+    }
+  };
+
   return (
     <>
       <Navigation />
-      <main className="min-h-screen">
+      <main className="min-h-screen pt-16 sm:pt-20">
         <Hero />
         <VideoPreview />
         <Features />
@@ -28,6 +54,7 @@ export default function Home() {
         <FinalCTA />
       </main>
       <Footer />
+      <ScrollEmailModal onEmailSubmit={handleEmailSubmit} />
     </>
   );
 }
