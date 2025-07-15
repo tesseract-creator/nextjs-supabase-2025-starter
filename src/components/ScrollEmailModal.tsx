@@ -4,7 +4,6 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Mail, Gift, Sparkles } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { StarBorder } from './ui/star-border';
 
 interface ScrollEmailModalProps {
   onEmailSubmit?: (email: string) => Promise<void>;
@@ -155,16 +154,19 @@ export function ScrollEmailModal({ onEmailSubmit }: ScrollEmailModalProps) {
                       />
                     </div>
 
-                    <StarBorder
-                      as="button"
+                    <button
                       type="submit"
                       disabled={isSubmitting}
-                      color="rgb(224, 57, 47)"
-                      speed="6s"
-                      className="w-full py-3 px-6 text-white font-semibold disabled:opacity-50"
+                      className={cn(
+                        "w-full py-3 px-6 rounded-lg font-semibold transition-all duration-300",
+                        "bg-brand-primary text-white",
+                        "hover:bg-brand-secondary hover:shadow-lg hover:shadow-brand-accent/25 hover:-translate-y-0.5",
+                        "active:scale-95",
+                        "disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-brand-primary disabled:hover:transform-none"
+                      )}
                     >
                       {isSubmitting ? 'Getting Your Resources...' : 'Get Free Resources'}
-                    </StarBorder>
+                    </button>
                   </form>
 
                   {/* Trust Badge */}

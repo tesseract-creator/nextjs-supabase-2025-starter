@@ -148,14 +148,16 @@ Get Started Now
         </div>
       </ContainerScroll>
       
-      {/* Email capture below video frame */}
+      {/* Email capture overlapping video frame */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.5 }}
-        className="relative z-10 mt-2 flex justify-center px-4 pb-4"
+        className="relative z-20 -mt-14 flex justify-center px-4 pb-12"
       >
-        <HeroEmailCapture />
+        <div className="bg-white/95 dark:bg-gray-900/95 backdrop-blur-md border border-gray-200/50 dark:border-gray-700/50 rounded-2xl shadow-lg shadow-black/5 dark:shadow-black/20 p-6 max-w-2xl w-full">
+          <HeroEmailCapture />
+        </div>
       </motion.div>
       
     </section>

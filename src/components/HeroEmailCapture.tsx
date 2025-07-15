@@ -134,7 +134,7 @@ export function HeroEmailCapture() {
           </motion.p>
         )}
 
-        <p className="text-center text-xs text-gray-500 dark:text-gray-400 mb-10">
+        <p className="text-center text-xs text-gray-500 dark:text-gray-400">
           Get instant access to 5 exclusive automation templates + course preview
         </p>
         </form>

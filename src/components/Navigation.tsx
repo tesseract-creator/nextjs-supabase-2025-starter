@@ -55,7 +55,7 @@ export function Navigation() {
         <div className="w-full px-6">
           <div className="flex h-16 items-center sm:h-20">
             {/* Left Side: Logo, Theme Toggle, and GitHub Button */}
-            <div className="flex items-center gap-6">
+            <div className="flex items-center gap-2 sm:gap-4">
               <motion.div
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
@@ -64,10 +64,10 @@ export function Navigation() {
                 <Link href="/" aria-label="Your Company homepage">
                   {/* Logo Text */}
                   <div className="flex items-center">
-                    <div className="h-10 w-10 rounded-lg bg-gradient-to-r from-brand-primary to-brand-accent flex items-center justify-center mr-3">
-                      <span className="text-white font-bold text-lg">T</span>
+                    <div className="h-8 w-8 sm:h-10 sm:w-10 rounded-lg bg-gradient-to-r from-brand-primary to-brand-accent flex items-center justify-center mr-2 sm:mr-3">
+                      <span className="text-white font-bold text-sm sm:text-lg">T</span>
                     </div>
-                    <span className="hidden sm:block text-xl font-bold text-gray-900 dark:text-gray-100">
+                    <span className="hidden md:block text-lg xl:text-xl font-bold text-gray-900 dark:text-gray-100">
                       Your Brand
                     </span>
                   </div>
@@ -78,7 +78,7 @@ export function Navigation() {
               <button
                 type="button"
                 onClick={toggleTheme}
-                className="inline-flex items-center justify-center rounded-md px-3 py-2 text-sm font-medium transition-all duration-300 bg-gray-100 text-gray-700 hover:bg-brand-primary hover:text-white hover:shadow-md dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-brand-primary dark:hover:text-white"
+                className="inline-flex items-center justify-center rounded-md px-2 sm:px-3 py-2 text-sm font-medium transition-all duration-300 bg-gray-100 text-gray-700 hover:bg-brand-primary hover:text-white hover:shadow-md dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-brand-primary dark:hover:text-white border border-gray-200/50 dark:border-gray-700/50 shadow-sm"
                 aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
               >
                 {theme === 'dark' ? (
@@ -88,24 +88,26 @@ export function Navigation() {
                 )}
               </button>
               
-              {/* GitHub Button */}
-              <GitHubButton />
+              {/* GitHub Button - hide on smallest screens */}
+              <div className="hidden sm:block">
+                <GitHubButton />
+              </div>
             </div>
 
             {/* Spacer */}
             <div className="flex-1"></div>
 
             {/* Right Side: Navigation Links and Actions */}
-            <div className="flex items-center gap-6">
+            <div className="flex items-center gap-2 sm:gap-4">
               {/* Navigation Links */}
-              <nav className="hidden lg:flex items-center gap-6" role="navigation">
+              <nav className="hidden lg:flex items-center gap-4" role="navigation">
                 {navItems.map((item) => (
                   <motion.a
                     key={item.label}
                     href={item.href}
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="text-gray-900 transition-colors hover:text-brand-accent dark:text-gray-100 font-medium text-sm"
+                    className="text-gray-900 transition-colors hover:text-brand-accent dark:text-gray-100 font-medium text-sm whitespace-nowrap"
                   >
                     {item.label}
                   </motion.a>
@@ -113,7 +115,7 @@ export function Navigation() {
               </nav>
 
               {/* External Link Buttons - hide on smaller screens */}
-              <div className="hidden xl:flex items-center gap-3">
+              <div className="hidden xl:flex items-center gap-2">
                 {externalLinks.map((link) => (
                   <motion.a
                     key={link.label}
@@ -123,9 +125,10 @@ export function Navigation() {
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
                     className={cn(
-                      "inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-all duration-300 w-24",
+                      "inline-flex items-center justify-center rounded-md px-3 py-2 text-sm font-medium transition-all duration-300 min-w-[4rem] whitespace-nowrap",
                       "bg-gray-100 text-gray-700 hover:bg-brand-primary hover:text-white hover:shadow-md",
-                      "dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-brand-primary dark:hover:text-white"
+                      "dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-brand-primary dark:hover:text-white",
+                      "border border-gray-200/50 dark:border-gray-700/50 shadow-sm"
                     )}
                   >
                     {link.label}
@@ -133,16 +136,18 @@ export function Navigation() {
                 ))}
               </div>
               
-              {/* Get Started Button - always visible */}
+              {/* Get Started Button - responsive sizing */}
               <a
                 href="#pricing"
                 className={cn(
-                  "inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-all duration-300",
+                  "inline-flex items-center justify-center rounded-md px-3 sm:px-4 py-2 text-sm font-medium transition-all duration-300 whitespace-nowrap",
                   "bg-gray-100 text-gray-700 hover:bg-brand-primary hover:text-white hover:shadow-md",
-                  "dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-brand-primary dark:hover:text-white"
+                  "dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-brand-primary dark:hover:text-white",
+                  "border border-gray-200/50 dark:border-gray-700/50 shadow-sm"
                 )}
               >
-                Get Started
+                <span className="hidden sm:inline">Get Started</span>
+                <span className="sm:hidden">Start</span>
               </a>
             </div>
 
@@ -150,7 +155,7 @@ export function Navigation() {
             <button 
               type="button"
               onClick={() => setIsOpen(!isOpen)} 
-              className="inline-flex items-center justify-center rounded-md p-2 md:hidden transition-all duration-300 bg-gray-100 text-gray-700 hover:bg-brand-primary hover:text-white dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-brand-primary dark:hover:text-white"
+              className="inline-flex items-center justify-center rounded-md p-2 lg:hidden transition-all duration-300 bg-gray-100 text-gray-700 hover:bg-brand-primary hover:text-white dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-brand-primary dark:hover:text-white border border-gray-200/50 dark:border-gray-700/50 shadow-sm ml-2"
               aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={isOpen}
               aria-controls="mobile-menu"
@@ -175,8 +180,8 @@ export function Navigation() {
             aria-label="Mobile navigation menu"
           >
             <div className="space-y-4 px-4 py-6">
-              {/* GitHub Button in Mobile */}
-              <div className="pb-2 border-b border-gray-200 dark:border-gray-700">
+              {/* GitHub Button in Mobile - show only on small screens */}
+              <div className="pb-2 border-b border-gray-200 dark:border-gray-700 sm:hidden">
                 <GitHubButton />
               </div>
               

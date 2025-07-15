@@ -116,21 +116,11 @@ export function Pricing() {
               aria-describedby={`plan-description-${key} plan-price-${key} plan-features-${key}`}
             >
               <TesseractLiquidGlass
-                variant={plan.popular ? 'interactive' : 'card'}
+                variant="card"
                 enableShimmer={false}
                 enableScrollEffects={false}
-                className={cn(
-                  'relative p-8 transition-all duration-300 flex flex-col w-full',
-                  plan.popular && 'shadow-brand-glow ring-2 ring-brand-accent'
-                )}
+                className="relative p-8 transition-all duration-300 flex flex-col w-full"
               >
-                {plan.popular && (
-                  <div className="absolute -top-4 left-1/2 z-10 -translate-x-1/2 -translate-y-1/2">
-                    <div className="rounded-full bg-brand-accent px-4 py-2 text-sm font-medium text-white shadow-lg" role="banner" aria-label="Most popular pricing plan">
-                      <span className="text-white">Most Popular</span>
-                    </div>
-                  </div>
-                )}
 
                 <div className="mb-8">
                   <h3 id={`plan-title-${key}`} className="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-gray-100">{plan.name}</h3>
@@ -162,10 +152,7 @@ export function Pricing() {
 
                 <button
                   type="button"
-                  className={cn(
-                    'w-full rounded-brand py-4 font-semibold transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-brand-accent focus:ring-offset-2 focus:ring-offset-white dark:focus:ring-offset-gray-900',
-                    plan.popular ? 'btn-primary' : 'btn-secondary'
-                  )}
+                  className="w-full rounded-brand py-4 font-semibold transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-brand-accent focus:ring-offset-2 focus:ring-offset-white dark:focus:ring-offset-gray-900 btn-primary"
                   onClick={() => {
                     if (key === 'starter') {
                       // Handle free plan signup

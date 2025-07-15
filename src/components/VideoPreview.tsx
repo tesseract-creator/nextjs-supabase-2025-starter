@@ -38,7 +38,7 @@ export const VideoPreview = React.memo(function VideoPreview() {
   );
 
   return (
-    <section className="-mt-40 pt-12 pb-20 bg-white dark:bg-[#060606]">
+    <section className="pt-12 pb-20 bg-white dark:bg-[#060606]">
       <ContainerScroll titleComponent={titleComponent}>
         <div className="h-full w-full rounded-lg overflow-hidden">
           {!isPlaying ? (

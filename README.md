@@ -22,17 +22,17 @@
 
 ### 🏠 Landing Page
 
-![Landing Page](docs/images/landing-page.png)
+![Landing Page](public/assets/images/landing-page.png)
 *Beautiful, responsive landing page with dark/light mode support*
 
 ### 📱 Mobile Experience  
 
-![Mobile View](docs/images/mobile-view.png)
+![Mobile View](public/assets/images/mobile-view.png)
 *Fully responsive design optimized for all devices*
 
 ### 🎨 Component Showcase
 
-![Components](docs/images/components-showcase.png)
+![Components](public/assets/images/components-showcase.png)
 *Rich component library with smooth animations*
 
 </div>
